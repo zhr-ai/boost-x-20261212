@@ -1,6 +1,7 @@
 // Boost X daily entry validator (round boost-x-daily-20261212-2000).
-// Reads POSTS.json, checks it names 1-4 X post addresses from one account,
-// and writes a deterministic summary into the output directory.
+// Reads POSTS.json, checks it names exactly 4 X post addresses from one
+// account, all distinct, and writes a deterministic summary (with the
+// play code each post must carry) into the output directory.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
@@ -13,8 +14,8 @@ if (!Array.isArray(data.posts)) {
   throw new Error("POSTS.json must hold a posts array");
 }
 const posts = data.posts as unknown[];
-if (posts.length < 1 || posts.length > 4) {
-  throw new Error(`expected 1 to 4 posts, got ${posts.length}`);
+if (posts.length !== 4) {
+  throw new Error(`expected exactly 4 posts, got ${posts.length}`);
 }
 
 const pattern = /^https:\/\/(x\.com|twitter\.com)\/([A-Za-z0-9_]{1,15})\/status\/(\d+)$/;
